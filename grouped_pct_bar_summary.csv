@@ -1,0 +1,178 @@
+{
+  "grouped_pct_bar": {
+    "sources": [
+      {
+        "journal": "The Journal of Headache and Pain",
+        "year": 2020,
+        "doi": "10.1186/s10194-020-01173-8",
+        "figure": "Fig. 2",
+        "method_tpl": "The proportion of patients achieving {endpoint} was compared between treatment groups using the {test}, with {strata} as the stratification variable; patients who prematurely discontinued from the study were considered non-responders.",
+        "result_tpl": "The proportion of patients with {endpoint} was significantly greater in the {g1} group than in the {g2} group ({v1}% [{n1}/{N1}] vs {v2}% [{n2}/{N2}]; {p_or_ci}).",
+        "legend_tpl": "Bars show the percentage of patients with {endpoint}, defined as {endpoint_def}. {errorbar_sentence} P values were calculated using the {test}. {star_def}"
+      },
+      {
+        "journal": "N Engl J Med",
+        "year": 2024,
+        "doi": "10.1056/NEJMoa2309000",
+        "figure": "Fig. 1A",
+        "method_tpl": "The primary statistical analysis model used the {test} to determine response with respect to {endpoint}; patients with missing assessments were considered to have not had a response.",
+        "result_tpl": "{endpoint} was achieved in {v1}% of the patients in the {g1} group, as compared with {v2}% of those in the {g2} group ({p_or_ci}).",
+        "legend_tpl": "Bars show the percentage of patients who achieved {endpoint} in each treatment group. {errorbar_sentence} {star_def}"
+      }
+    ]
+  },
+  "mean_bar_scatter": {
+    "sources": [
+      {
+        "journal": "JAMA Neurology",
+        "year": 2020,
+        "doi": "10.1001/jamaneurol.2019.4200",
+        "figure": "Fig. 2",
+        "method_tpl": "Changes in {endpoint} within each group were compared using paired t tests with Welch corrections, and changes among the treatment groups were evaluated using analysis of variance; multiple testing was adjusted using the false discovery rate (FDR).",
+        "result_tpl": "There was a significant change in {endpoint} in the {g1} group compared with the {g2} group ({diff}; {p_or_ci}).",
+        "legend_tpl": "Bars show the mean {endpoint} in each group, with individual patient data points overlaid ({n} patients per group). {errorbar_sentence} {star_def}"
+      },
+      {
+        "journal": "JAMA Neurology",
+        "year": 2018,
+        "doi": "10.1001/jamaneurol.2017.3171",
+        "figure": "Fig. 2",
+        "method_tpl": "For the efficacy analysis of {endpoint}, a linear mixed model was applied with treatment as a fixed factor and participants (and treatment sequence) as random factors; P values were obtained by likelihood ratio tests comparing the full model with and without the effect in question, and significance was accepted at P < .05.",
+        "result_tpl": "{g1} improved {endpoint} compared with {g2} ({diff}; {p_or_ci}).",
+        "legend_tpl": "Bars show the change in {endpoint} with {g1} versus {g2}. {errorbar_sentence} {star_def}"
+      }
+    ]
+  },
+  "change_bar": {
+    "sources": [
+      {
+        "journal": "N Engl J Med",
+        "year": 2025,
+        "doi": "10.1056/NEJMoa2416394",
+        "figure": "Fig. 1A",
+        "method_tpl": "Statistical analyses of the continuous end point {endpoint} were conducted with the use of an analysis-of-covariance model; model terms included treatment, stratification factors ({strata}), and baseline values as covariates.",
+        "result_tpl": "The least-squares mean percent change in {endpoint} from baseline to {timepoint} was {v1}% with {g1} ({ci1}) and {v2}% with {g2} ({ci2}) (estimated treatment difference, {diff} percentage points; {p_or_ci}).",
+        "legend_tpl": "Bars show the least-squares mean percent change from baseline to {timepoint} in {endpoint}, derived with the use of an analysis-of-covariance model. {errorbar_sentence} {star_def}"
+      },
+      {
+        "journal": "The Journal of Headache and Pain",
+        "year": 2020,
+        "doi": "10.1186/s10194-020-01186-3",
+        "figure": "Fig. 2",
+        "method_tpl": "Least-squares means from the ANCOVA model used to test the primary endpoint were used to summarize the change from baseline in {endpoint}; a serial testing procedure was applied to account for multiplicity associated with testing multiple dose strengths and multiple endpoints.",
+        "result_tpl": "Over {timepoint}, the mean change from baseline in {endpoint} was {v1} for {g1} and {v2} for {g2} (difference from {g2}: {diff} [{p_or_ci}]).",
+        "legend_tpl": "Bars show the change from baseline in mean {endpoint} by {interval}. {errorbar_sentence} {star_def}"
+      }
+    ]
+  },
+  "waterfall": {
+    "sources": [
+      {
+        "journal": "Pediatric Obesity",
+        "year": 2020,
+        "doi": "10.1111/ijpo.12624",
+        "figure": "Fig. 4",
+        "method_tpl": "The analysis of the primary efficacy variable {endpoint} was performed using an analysis-of-covariance (ANCOVA) model with treatment group, adjusting for baseline {endpoint}; changes in {endpoint} were also studied at the individual level for each subject.",
+        "result_tpl": "Changes in {endpoint} at the individual level showed considerable heterogeneity between {g1}- and {g2}-treated subjects; the between-group difference in {endpoint} was {diff} ({p_or_ci}).",
+        "legend_tpl": "Each bar shows the individual change in {endpoint} over the {period} for each {g1}- and {g2}-treated subject; results are shown for subjects for whom start and end results were available. {errorbar_sentence} {star_def}"
+      },
+      {
+        "journal": "The Journal of Headache and Pain",
+        "year": 2019,
+        "doi": "10.1186/s10194-019-1024-x",
+        "figure": "Fig. 5",
+        "method_tpl": "Change from baseline in {endpoint} was analyzed using a mixed-models repeated-measures approach with terms for treatment, month, treatment-by-month interaction, baseline value, and baseline-by-month interaction; treatment effects were evaluated at a two-sided 0.05 significance level.",
+        "result_tpl": "The waterfall plot shows the percentage change from baseline in {endpoint} for each patient; for {g1}-treated patients, there was no discernible difference in the pattern of individual responses across baseline {baseline_var} ranges.",
+        "legend_tpl": "Waterfall plot showing the percent change from baseline in {endpoint} for each patient, color-coded by {color_var}. {errorbar_sentence} {star_def}"
+      }
+    ]
+  },
+  "stacked_bar": {
+    "sources": [
+      {
+        "journal": "N Engl J Med",
+        "year": 2025,
+        "doi": "10.1056/NEJMoa2410819",
+        "figure": "Fig. 2C",
+        "method_tpl": "Categorical variables were evaluated with the use of a logistic-regression analysis with treatment, stratification factors, and baseline values as covariates; the distribution of {category} in each group was summarized as percentages of participants.",
+        "result_tpl": "At {timepoint}, {endpoint} was observed in {v1}% of the participants who received {g1}, as compared with {v2}% of those who received {g2} ({p_or_ci}).",
+        "legend_tpl": "Stacked bars show the shift in {category} from baseline to {timepoint} in each treatment group; segments show the percentage of participants in each category and sum to 100%. {errorbar_sentence} {star_def}"
+      },
+      {
+        "journal": "The Journal of Headache and Pain",
+        "year": 2020,
+        "doi": "10.1186/s10194-020-01127-0",
+        "figure": "Fig. 3",
+        "method_tpl": "Changes in {endpoint} over time were compared using ANOVA for repeated measures, and each time point was compared against baseline using a paired t-test; data are provided as mean (± standard error) unless stated otherwise.",
+        "result_tpl": "At {timepoint}, {v1}%, {v2}%, and {v3}% of the patients obtained at least a {cat1}, {cat2}, and {cat3} reduction in {endpoint}, respectively.",
+        "legend_tpl": "Stacked bars show the percentage of patients who achieved at least a {cat1}, {cat2}, or {cat3} reduction in {endpoint} per {interval}. {errorbar_sentence} {star_def}"
+      }
+    ]
+  },
+  "histogram": {
+    "sources": [
+      {
+        "journal": "Pediatric Obesity",
+        "year": 2020,
+        "doi": "10.1111/ijpo.12725",
+        "figure": "Fig. 2",
+        "method_tpl": "The distribution of the continuous variable {endpoint} was assessed using coefficients of skewness and summarised by mean and SD or median and interquartile range where appropriate; Mann-Whitney U tests or t tests were used for continuous data, depending on the distribution of the data.",
+        "result_tpl": "The distribution of {endpoint} at {timepoint} is shown by {group_col}; there was no statistical evidence for a difference between the {g1} and {g2} groups ({p_or_ci}).",
+        "legend_tpl": "Histograms show the frequency distribution of {endpoint} at {timepoint}, by {group_col}. {errorbar_sentence} {star_def}"
+      },
+      {
+        "journal": "JAMA Neurology",
+        "year": 2019,
+        "doi": "10.1001/jamaneurol.2019.0423",
+        "figure": "Figure (rootograms)",
+        "method_tpl": "For the analyses of continuous variables such as {endpoint}, an independent-samples t test was used; for categorical variables, the chi-square test was used. A false discovery rate correction was applied to account for multiple testing, with a 2-sided Q set at 0.05.",
+        "result_tpl": "The frequency distribution of {endpoint} is shown for the study population; a total of {n1} individuals had values within {range1}, and {n2} individuals had values within {range2}.",
+        "legend_tpl": "The figure shows the frequency distribution of {endpoint}; the vertical axis has been scaled by its square root to allow better depiction of wide frequency variations. {errorbar_sentence} {star_def}"
+      }
+    ]
+  },
+  "simple_bar": {
+    "sources": [
+      {
+        "journal": "N Engl J Med",
+        "year": 2024,
+        "doi": "10.1056/NEJMoa2309000",
+        "figure": "Fig. 1",
+        "method_tpl": "Response with respect to {endpoint} was determined using the {test}; multiplicity was controlled with the use of a weighted Bonferroni approach.",
+        "result_tpl": "{endpoint} was achieved in {v1}% of the patients in the {g1} group, as compared with {v2}% of those in the {g2} group ({p_or_ci}).",
+        "legend_tpl": "Bars show the percentage of patients with {endpoint} in each treatment group. {errorbar_sentence} {star_def}"
+      },
+      {
+        "journal": "The Journal of Headache and Pain",
+        "year": 2020,
+        "doi": "10.1186/s10194-020-1073-1",
+        "figure": "Fig. 2",
+        "method_tpl": "Continuous variables were described by means and standard deviations, while categorical ones such as {category} were reported as counts and percentages; Fisher's exact test was performed to test the significance of associations between categorical variables, with a significance level of 5%.",
+        "result_tpl": "The most frequent {category} was {cat1} ({v1}% of cases), followed by {cat2} ({v2}%).",
+        "legend_tpl": "Bars show the relative percentages of presentation of each {category} in the study series. {errorbar_sentence} {star_def}"
+      }
+    ]
+  },
+  "rate_ci_hbar": {
+    "sources": [
+      {
+        "journal": "Nature Medicine",
+        "year": 2018,
+        "doi": "10.1038/s41591-018-0009-7",
+        "figure": "Fig. 2",
+        "method_tpl": "The primary endpoint was {endpoint}. P values for absolute differences in response rates were calculated using a two-sided Fisher's exact test; P values for the interaction tests were based on the Wald statistic from a logistic regression model of response, with terms for {subgroup}, treatment group, and their interaction.",
+        "result_tpl": "In the {subgroup} subgroup, the rate of {endpoint} was {v1}% ({n1} of {N1}) with {g1} versus {v2}% ({n2} of {N2}) with {g2} (absolute difference, {diff}%; {p_or_ci}; interaction {p_int}).",
+        "legend_tpl": "Bars show the rate of {endpoint} within each subgroup, with the number of subjects with the event out of all subjects in the group shown on each bar. {errorbar_sentence} {star_def}"
+      },
+      {
+        "journal": "JAMA Psychiatry",
+        "year": 2017,
+        "doi": "10.1001/jamapsychiatry.2017.0429",
+        "figure": "Fig. 2",
+        "method_tpl": "Logistic regression methods and chi-square tests were used for categorical measures such as {endpoint}; all significance tests were 2-tailed, and analyses were designed as intention to treat, with alpha set at P < .05.",
+        "result_tpl": "{n1} ({v1}%) of {N1} participants in the {g1} group were rated as responders on {endpoint}, compared with {n2} ({v2}%) of {N2} in the {g2} group ({p_or_ci}).",
+        "legend_tpl": "Bars show the percentage of participants with {endpoint} for the total sample and by {subgroup}. {errorbar_sentence} {star_def}"
+      }
+    ]
+  }
+}

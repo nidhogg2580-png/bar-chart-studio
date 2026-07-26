@@ -1,0 +1,144 @@
+"""tests/smoke_test.py — 冒烟测试【coder D】
+
+不依赖 streamlit 运行时，直接用 python 运行：
+
+    python tests/smoke_test.py
+
+对 8 个模板 × 其支持的数据形式逐一执行：
+    加载 assets/sample_data 示例 CSV → validate_for_template → run_analysis
+    → render（NEJM/Nature/JAMA 三刊轮换）→ export_figure("png300") 断言非空 bytes。
+另单独测试 export_figure 的 pdf / svg / tiff1200 各一次。
+全部通过打印 "SMOKE TEST PASSED"。
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+
+import matplotlib.pyplot as plt
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
+os.chdir(PROJECT_ROOT)  # 保证 assets/ 相对路径可用
+
+from modules import chart_templates as ct          # noqa: E402
+from modules import data_handler as dh             # noqa: E402
+from modules import journal_styles as js           # noqa: E402
+from modules import plot_engine as pe              # noqa: E402
+from modules import stats_engine as se             # noqa: E402
+
+# (模板, 模式) → 列角色 + StatsConfig 覆盖项；与 app.py 第 3 步的选择保持一致
+CASES: dict[tuple[str, str], dict] = {
+    ("grouped_pct_bar", "raw"): dict(
+        roles=dict(y_col="outcome", group_col="group")),
+    ("grouped_pct_bar", "summary"): dict(
+        roles=dict(y_col="responders", category_col="group", baseline_col="total")),
+    ("mean_bar_scatter", "raw"): dict(
+        roles=dict(y_col="score", group_col="group"),
+        opts=dict(scatter_overlay=True)),
+    ("mean_bar_scatter", "summary"): dict(
+        roles=dict(y_col="mean", category_col="group"),
+        rename={"sd": ("err_low", "err_high")},   # 与 app 的 err_col 改名逻辑一致
+        cfg=dict(errorbar_semantic="sd")),
+    ("change_bar", "raw"): dict(
+        roles=dict(y_col="score_week12", group_col="group",
+                   baseline_col="score_baseline"),
+        cfg=dict(errorbar_semantic="se")),
+    ("change_bar", "summary"): dict(
+        roles=dict(y_col="mean_change", category_col="group"),
+        rename={"se": ("err_low", "err_high")},
+        cfg=dict(errorbar_semantic="se")),
+    ("waterfall", "raw"): dict(
+        roles=dict(y_col="change", group_col="subgroup"),
+        opts=dict(ref_lines=[-30.0], color_by="series")),
+    ("stacked_bar", "raw"): dict(
+        roles=dict(group_col="group", category_col="response")),
+    ("stacked_bar", "summary"): dict(
+        roles=dict(y_col="count", group_col="group", category_col="category"),
+        opts=dict(percent_stacked=True)),
+    ("histogram", "raw"): dict(
+        roles=dict(y_col="bmi"),
+        opts=dict(bins=10)),
+    ("simple_bar", "summary"): dict(
+        roles=dict(y_col="cases", category_col="year")),
+    ("rate_ci_hbar", "raw"): dict(
+        roles=dict(y_col="outcome", group_col="subgroup")),
+    ("rate_ci_hbar", "summary"): dict(
+        roles=dict(y_col="x", category_col="subgroup", baseline_col="N")),
+}
+
+JOURNAL_ROTATION = ["nejm", "nature", "jama"]
+
+
+def _annotations(result: se.AnalysisResult) -> list[dict]:
+    anns = []
+    for t in result.tests or []:
+        groups = t.get("groups")
+        if groups and len(groups) == 2:
+            anns.append({"x1": str(groups[0]), "x2": str(groups[1]),
+                         "text": t.get("stars", ""), "level": 0})
+    return anns
+
+
+def run_case(tid: str, mode: str, case: dict, journal_key: str) -> None:
+    path = dh.get_sample_csv(tid, mode)
+    assert os.path.isfile(path), f"示例数据缺失: {path}"
+    df = dh.load_table(path)
+    for src, dsts in (case.get("rename") or {}).items():
+        for dst in dsts:
+            df[dst] = df[src]
+
+    roles = case["roles"]
+    ok, issues = dh.validate_for_template(df, tid, mode, roles)
+    assert ok, f"[{tid}/{mode}] 数据校验未通过: {issues}"
+
+    cfg = se.StatsConfig(
+        y_col=roles.get("y_col") or "",
+        group_col=roles.get("group_col"),
+        category_col=roles.get("category_col"),
+        baseline_col=roles.get("baseline_col"),
+        mode=mode,
+        **(case.get("cfg") or {}),
+    )
+    result = se.run_analysis(df, tid, cfg)
+    assert result.plot_df is not None and len(result.plot_df) > 0, \
+        f"[{tid}/{mode}] plot_df 为空"
+
+    style = js.get_style(journal_key)
+    opts = pe.PlotOptions(**(case.get("opts") or {}))
+    fig = pe.render(result.plot_df, tid, style, opts, _annotations(result))
+    data = pe.export_figure(fig, "png300", style)
+    assert isinstance(data, bytes) and len(data) > 0, f"[{tid}/{mode}] png300 导出为空"
+    plt.close(fig)
+    print(f"  OK  {tid:<18} {mode:<7} 期刊={journal_key:<7} png300={len(data)} bytes")
+
+
+def main() -> None:
+    print("== 冒烟测试：8 个模板 × 支持模式（NEJM/Nature/JAMA 轮换，png300）==")
+    n = 0
+    for tpl in ct.TEMPLATES:  # 严格按注册表顺序
+        for mode in tpl.modes:
+            case = CASES.get((tpl.id, mode))
+            assert case is not None, f"缺少用例: {tpl.id}/{mode}"
+            run_case(tpl.id, mode, case, JOURNAL_ROTATION[n % len(JOURNAL_ROTATION)])
+            n += 1
+
+    print("== 附加：pdf / svg / tiff1200 各导出一次 ==")
+    df = dh.load_table(dh.get_sample_csv("mean_bar_scatter", "raw"))
+    cfg = se.StatsConfig(y_col="score", group_col="group", mode="raw")
+    result = se.run_analysis(df, "mean_bar_scatter", cfg)
+    style = js.get_style("nejm")
+    fig = pe.render(result.plot_df, "mean_bar_scatter", style, pe.PlotOptions(),
+                    _annotations(result))
+    for fmt in ("pdf", "svg", "tiff1200"):
+        data = pe.export_figure(fig, fmt, style)
+        assert isinstance(data, bytes) and len(data) > 0, f"{fmt} 导出为空"
+        print(f"  OK  export_figure({fmt}) = {len(data)} bytes")
+    plt.close(fig)
+
+    print("SMOKE TEST PASSED")
+
+
+if __name__ == "__main__":
+    main()
